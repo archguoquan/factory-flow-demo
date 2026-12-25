@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="跟着一批小熊挂件，从来料、领料、交货到出货，看看工厂老板怎样查进度、核损耗。六幕互动示意，全部使用虚构数据。">
+<title>一千只小熊的加工账 · 挂件加工管理系统</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:#f5f6f1;color:#123e38;--green:#116253;--line:#d8e1da}button,a{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button{border:0;background:none;padding:0}svg{display:block}button:focus-visible,a:focus-visible{outline:3px solid #ca7c23;outline-offset:4px}main{width:min(1240px,93%,calc((100svh - 180px)*1.78));min-width:min(850px,93%);margin:auto;padding-bottom:18px}header,.controls,.flex,.foot,.heading{display:flex;align-items:center}header{height:74px;justify-content:space-between}header b{font-size:18px;letter-spacing:.04em}.flex{gap:12px}.mark{width:36px;height:36px;background:#12584a;border-radius:11px;padding:6px;color:white}.meta{font-size:13px;color:#53716a}.meta:before{content:"";background:#cc853e;border-radius:50%;display:inline-block;width:7px;height:7px;margin-right:7px;vertical-align:2px}
+#stage{container-type:inline-size;border-radius:24px;overflow:hidden;box-shadow:0 14px 40px #203c2a0c,0 0 0 1px #153c3012;background:#fffef9}
+article{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;isolation:isolate;background:linear-gradient(106deg,#fffef9 0%,#fafbf3 51%,#e0eee5 100%)}
+.copy{position:absolute;left:5.4%;top:8%;width:42%;z-index:2}.tag{font-size:1.27cqw;letter-spacing:.1em;font-weight:650;display:flex;align-items:center;gap:1.1cqw;color:#26675a}.tag span{border:1px solid #bdd3ca;border-radius:3cqw;padding:.48cqw 1.1cqw;background:#eff6ed;letter-spacing:.03em}h1{margin:2.8cqw 0 1.8cqw;font-size:4.15cqw;line-height:1.22;letter-spacing:-.035em;font-weight:800}h1 em{font-style:normal;color:#0d7960}.desc{font-size:1.55cqw;line-height:1.75;color:#47645c;max-width:36cqw;margin:0;min-height:5.5cqw}.metrics{display:flex;margin-top:3.3cqw;gap:2.6cqw}.metric{min-width:10cqw}.metric+.metric{padding-left:2.6cqw;border-left:1px solid #cbdcd2}.metric small{display:block;font-size:1.25cqw;color:#526c62}.metric strong{font-size:3.5cqw;letter-spacing:-.05em;font-variant-numeric:tabular-nums;line-height:1.4}.metric sub{font-size:1.4cqw;font-weight:600;vertical-align:baseline;margin-left:.4cqw}.art{position:absolute;width:56%;right:0;top:2%;height:88%}.art svg{width:100%;height:100%;overflow:visible}.foot{position:absolute;bottom:5.3%;left:5.4%;width:89.2%;justify-content:space-between;border-top:1px solid #183a3424;padding-top:1.4cqw;font-size:1.15cqw;letter-spacing:.04em;color:#567169}.foot b{font-weight:550}
+.controls{gap:16px;height:74px}.play{display:flex;gap:8px;align-items:center;justify-content:center;padding:12px 20px;border-radius:24px;background:#135948;color:white;font-size:14px;min-width:100px}.controls svg{width:20px;height:20px}.navbtn{padding:7px;border:1px solid #cfdad0;border-radius:50%;background:#ffffff80}.navbtn:disabled{opacity:.35;cursor:default}.play:hover{background:#18715e}.navbtn:enabled:hover,.tab:hover{background:#e2ece4}
+#timeline{flex:1;min-width:35px;accent-color:#14614f;cursor:pointer;margin:0}time{font-size:13px;letter-spacing:.02em;font-variant-numeric:tabular-nums}.chapters{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.tab{border:1px solid var(--line);padding:12px 6px;border-radius:11px;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600}.tab small{font-weight:500;opacity:.7}.tab[aria-current=true]{background:#e0eee5;border-color:#94bcad;color:#075b45}.extra{margin:22px auto 4px;padding:20px 0 4px;border-top:1px solid var(--line);display:flex;align-items:baseline;gap:20px}.extra b{white-space:nowrap;font-size:14px}.extra p{font-size:15px;line-height:1.8;margin:0;color:#445f56}.notes{font-size:12px;line-height:1.8;color:#5c736c}
+#stage:fullscreen{display:grid;place-items:center;background:#122c26;border-radius:0}#stage:fullscreen article{width:min(100vw,177.77vh);aspect-ratio:16/9;container-type:inline-size}#stage:fullscreen article *{box-sizing:border-box}
+@media(max-width:760px) and (orientation:portrait){
+main{width:94%;min-width:0}header{height:56px}header b{font-size:14px}.mark{width:30px;height:30px}.meta{font-size:11px}.flex{gap:6px}
+#stage{border-radius:17px}article{aspect-ratio: .71}.copy{width:90%;top:5%}.tag{font-size:3.1cqw;gap:3cqw}.tag span{padding:.7cqw 2cqw}h1{font-size:7.6cqw;margin:3.6cqw 0 2cqw;line-height:1.17}h1 br{display:none}h1 em{display:block}.desc{font-size:3.7cqw;line-height:1.6;max-width:90cqw;min-height:12cqw}.metrics{margin-top:3cqw;gap:5cqw}.metric{min-width:30cqw}.metric+.metric{padding-left:6cqw}.metric strong{font-size:7.3cqw}.metric sub,.metric small{font-size:3.1cqw}.art{width:80%;height:46%;top:46.5%;right:10%}.foot{font-size:2.6cqw;bottom:2.4%;padding-top:1.9cqw}.controls{gap:7px;height:58px}.controls svg{width:16px;height:16px}.play{padding:9px 12px;min-width:72px;gap:4px;font-size:13px}.navbtn{padding:6px}time{font-size:11px}.chapters{grid-template-columns:repeat(3,1fr);gap:6px}.tab{font-size:12px;padding:9px 0;gap:5px}.extra{margin-top:12px;padding-top:10px;display:block}.extra p{font-size:14px}.notes{font-size:11px}#full{display:none}}
+@media(prefers-reduced-motion:no-preference){article.fresh .art{animation:arrive .42s ease-out}article.fresh .copy{animation:arrive .32s ease-out}@keyframes arrive{from{opacity:.4;transform:translateY(7px)}to{opacity:1;transform:none}}}
+</style>
+<main>
+<header><div class="flex"><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v4"/></svg><b>挂件加工管理系统</b></div><span class="meta">90 秒 · 场景演示</span></header>
+<section id="stage" aria-label="演示画面"><article id="frame"></article></section>
+<div class="controls">
+<button id="play" class="play"></button>
+<button class="navbtn" id="prev" aria-label="上一幕"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<input id="timeline" aria-label="播放进度" type="range" min="0" max="90" step=".1" value="0"><time id="clock"></time>
+<button class="navbtn" id="next" aria-label="下一幕"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<button id="full" class="navbtn" aria-label="全屏，空格暂停，方向键切换" title="全屏 · 空格暂停，方向键切换"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" stroke="currentColor" fill="none" stroke-width="2"/></svg></button>
+</div>
+<nav id="chapters" aria-label="六幕场景" class="chapters"></nav>
+<div class="extra"><b>本幕旁白</b><p id="voice"></p></div>
+<p class="notes">本页是静态交互演示，使用虚构数据与示意画面，无配音。未连接工厂、电子秤或打印机。可点选章节，或按空格播放与暂停。</p>
+<noscript>一千只小熊的加工账。01 客户催货，批次 A-01 共 1000 件。02 取样 20 件净重 260 克，入库 13000 克共 1000 件。03 小林领 350 件，配 354 个银扣。04 先交回 200 件，余 150 件。05 再交 145 件，计件 345 件，确认记损 5 件。06 全批出货 982 件，净损耗 18 件，含小林这 5 件。请开启 JavaScript 播放。</noscript>
+</main>
+<script>
+const story=[
+['客户来电','客户问，这批小熊','做到哪儿了？','一千只小熊挂件，有的在厂里，有的在员工手上。客户催货，老板得先查清进度。','客户来料','1,000','件','加工批次','A-01','','客户来电话了，问那一千只小熊挂件什么时候能提货。老板得先弄清楚，货在哪儿，谁还没交，还有多少能发走。'],
+['称重入库','数清 20 个样品，','就能按重量计数。','取样净重 260 克，算出每件 13 克。样品放回大货，两盆净重相加，最后统一换算。','两盆合计','13,000','克','核定入库','1,000','件','收发员先数二十个样品，一称是二百六十克。算出每个十三克，再把样品放回大货。两盆合起来，正好一千件。'],
+['扫码领料','小林领 350 件，','银扣该配多少？','扫工牌、扫工序码，再核对辅料盒。按这单的备损设置，配 350 到 357 个都在范围内。','主料实领','350','件','银扣实发','354','个','小林来领三百五十件。收发员扫了工牌和料框，再看秤上的银扣。九百二十点四克，换算成三百五十四个，刚好在绿色范围内。'],
+['分批交货','先交回 200 件，','还差 150 件。','收发员选择保留余数。交回的 200 件可以先发给下一道工序，剩下的仍记在小林这张单上。','已交可流转','200','件','小林还欠','150','件','小林下午先交回来两百件，剩下的明天再交。已交的两百件可以先往下做。老板在手机上也能看到，这张单还欠一百五十件。'],
+['本单结清','第二次交 145 件，','少的 5 件记损。','两次合计 345 件。核实已经做完，差额符合本单容差，收发员确认结清，按合格数计件。','小林本单计件','345','件','本单损耗','5','件','第二天，小林又交了一百四十五件。收发员核实都做完了。少的五件在允许范围内，记作损耗，小林这道工序合计记三百四十五件。'],
+['全批对账','一千件来料，','每一件都对得上。','把其他员工和后续工序也算进来，全批净损耗 18 件。客户分批提走 982 件，厂内和员工手上都已清零。','累计出货','982','件','全批净损耗','18','件','等其他员工和后续工序都做完，客户分批提走九百八十二件。全批净损耗十八件，里面已经含了小林那五件。最初的一千件，账就对上了。']
+];
+const $=id=>document.getElementById(id);
+const ink='#143f39', green='#16785e', pale='#d5e8dc', orange='#efaa58', white='#fffef8';
+function rect(x,y,w,h,r,c,stroke='none',sw=1){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>'}
+function txt(x,y,t,size=18,color=ink,weight=600,anchor='start'){return '<text x="'+x+'" y="'+y+'" fill="'+color+'" font-weight="'+weight+'" font-size="'+size+'" text-anchor="'+anchor+'">'+t+'</text>'}
+function place(id,x,y,s=1){return '<use href="#'+id+'" transform="translate('+x+' '+y+') scale('+s+')"/>'}
+function pair(x,y,k,v,w=225){return txt(x,y,k,17,'#536f68',500)+txt(x+w,y,v,20,ink,700,'end')}
+const defs='<defs><filter id="lift" x="-40%" y="-40%" width="200%" height="220%"><feDropShadow dx="1" dy="12" stdDeviation="10" flood-color="#18382e" flood-opacity=".15"/></filter>'+
+'<g id="bear" stroke="#523b2d" stroke-width="2.5" stroke-linejoin="round"><circle cx="50" cy="13" r="11" fill="none" stroke="#ac7029" stroke-width="5"/><path d="M50 22v14" stroke="#9e6927" stroke-width="5"/><g fill="#c98951"><circle cx="20" cy="45" r="16"/><circle cx="80" cy="45" r="16"/><ellipse cx="50" cy="105" rx="30" ry="32"/><ellipse cx="23" cy="103" rx="11" ry="18" transform="rotate(30 23 103)"/><ellipse cx="77" cy="103" rx="11" ry="18" transform="rotate(-30 77 103)"/><ellipse cx="29" cy="131" rx="15" ry="13"/><ellipse cx="71" cy="131" rx="15" ry="13"/></g><path fill="#1d8977" d="M23 83q27 15 54 0l-1 12q-25 14-52 0z"/><ellipse cx="50" cy="61" rx="40" ry="34" fill="#e8ab6a"/><ellipse cx="50" cy="74" rx="19" ry="14" stroke="none" fill="#fff1d4"/><g fill="#40312c" stroke="none"><circle cx="34" cy="59" r="4"/><circle cx="66" cy="59" r="4"/><ellipse cx="50" cy="69" rx="5.7" ry="4.2"/></g><path d="M43 77q7 7 14 0" fill="none" stroke-linecap="round"/></g>'+
+'<g id="box">'+rect(0,0,164,105,4,'#d9a160')+'<path d="M0 0l34-21h164L164 0Z" fill="#f8cd90"/><path d="M164 0l34-21V82l-34 23Z" fill="#ac7341"/><path d="M69 0l34-21h24L93 0v37l-12-5-12 5Z" fill="#ffdfab"/>'+rect(14,54,71,35,3,white)+txt(21,78,'A-01',18)+
+'<path stroke="#705535" stroke-width="3" d="M115 84V62m6 22V62m9 22V62m4 22V62m8 22V62"/></g>'+
+'<g id="ring"><path d="M8 3a10 10 0 1 0 4 0M10 1v8" fill="none" stroke="#70958e" stroke-width="4" stroke-linecap="round"/></g></defs>';
+function lift(content){return '<g filter="url(#lift)">'+content+'</g>'}
+function bar(x,y,w,p){return rect(x,y,w,12,6,pale)+rect(x,y,w*p,12,6,green)}
+function card(x,y,w,h){return lift(rect(x,y,w,h,20,white))}
+function art(i){
+let a='<circle cx="312" cy="267" r="231" fill="#dbeadf"/><circle cx="312" cy="267" r="205" fill="none" stroke="#9bbbad" stroke-dasharray="2 8" stroke-width="2"/><ellipse cx="322" cy="454" rx="230" ry="19" fill="#143f39" opacity=".08"/>';
+if(i===0)a+=lift(place('box',296,197,1.05)+place('box',231,322,1.26)+place('bear',66,170,2.05))+card(111,67,335,80)+txt(138,116,'这批货，哪天能提？',27)+
+'<path d="M152 146v23l29-23" fill="#fffef8"/><circle cx="469" cy="108" r="41" fill="#176953"/><path d="M454 90h8l5 11-6 5q5 9 12 12l5-6 11 5v8q-8 10-29-8-16-18-6-27Z" fill="#fff"/>';
+if(i===1){
+a+=card(130,49,354,85)+txt(307,86,'取样 20 件  ·  净重 260 克',20,ink,650,'middle')+txt(307,116,'单重 13 克 / 件',19,green,600,'middle');
+for(let j=0;j<5;j++)a+=place('bear',119+j*74,146+(j%2)*22,.85);
+a+=lift('<path d="M72 238H533L504 304H101Z" fill="#9ec1b6" stroke="#437368" stroke-width="3"/>'+rect(56,230,492,18,9,'#578b80')+rect(92,300,422,147,23,ink)+rect(110,317,384,112,13,'#e3f2d8'))+txt(303,357,'第一盆  6,500 g    +    第二盆  6,500 g',17,ink,550,'middle')+txt(303,404,'13,000 g',40,ink,750,'middle')}
+if(i===2){
+a+=card(77,73,232,298)+rect(140,91,105,8,4,pale)+place('bear',137,119,1.08)+txt(192,301,'小林  ·  领料',22,ink,650,'middle');
+for(let j=0;j<28;j++)a+=rect(119+j*5.3,318,j%3===0?3:1.7,j%2?28:25,0,ink);
+a+=lift(rect(252,157,298,283,22,ink))+txt(278,202,'银扣配料',22,white)+txt(278,269,'920.4 g',49,white,750)+rect(278,292,244,14,7,'#57796e')+rect(329,292,132,14,7,'#92e3b0')+'<path d="M400 283v32" stroke="white" stroke-width="5" stroke-linecap="round"/>'+txt(278,344,'910.0 ～ 928.2 g',19,'#c1e4cf')+rect(278,364,244,50,12,'#c2f0c9')+txt(400,397,'✓  达标  ·  354 个',21,ink,700,'middle')+place('ring',120,392,2)+place('ring',166,411,1.65)}
+if(i===3){
+a+=lift(rect(178,24,280,476,36,ink)+rect(188,34,260,455,29,'#f8fbf6'))+rect(271,45,96,12,6,ink)+txt(211,101,'员工欠货',24)+txt(211,137,'小林   /   小熊挂件',17,'#62796d',500)+rect(206,158,223,145,15,'#e2efe5')+txt(225,194,'本单待交',18)+txt(225,253,'150 件',44)+bar(225,270,182,200/350)+pair(209,346,'领料','350 件',214)+pair(209,388,'交回','200 件',214)+rect(211,418,211,38,10,'#f7e5c5')+txt(316,444,'分批交回 · 未结清',17,'#84491d',600,'middle')+lift(place('bear',59,273,1.43))+lift(place('box',412,368,.83))}
+if(i===4){
+a+=card(115,50,369,409)+txt(151,103,'小林的交货单',26)+txt(151,137,'小熊挂件  /  串扣工序',17,'#58776a',500)+rect(148,163,300,2,1,pale)+pair(150,205,'第一次交货','200 件',294)+pair(150,247,'第二次交货','145 件',294)+pair(150,289,'容差内记损','5 件',294)+rect(145,316,310,64,12,'#def0e3')+txt(164,356,'本单计件',20,green)+txt(433,357,'345 件',28,green,750,'end')+txt(150,420,'待交  0 件',20)+
+'<g transform="translate(460 414) rotate(-12)"><circle r="59" fill="#ebf6eb" stroke="#267e65" stroke-width="4"/><circle r="51" fill="none" stroke="#267e65" stroke-dasharray="2 4" stroke-width="2"/>'+txt(0,9,'已结清',25,green,800,'middle')+'</g>'}
+if(i===5)a+=lift(place('box',66,333,1.17)+place('box',287,331,1.17))+card(92,55,425,254)+txt(122,101,'批次 A-01  ·  全批核对',22)+pair(124,148,'来料总数','1,000 件',354)+bar(124,173,354,.982)+rect(471,173,8,12,3,orange)+txt(124,218,'出货 982',20,green)+txt(478,218,'净损耗 18',20,'#965218',650,'end')+rect(122,243,364,42,10,'#e1f1e5')+txt(304,271,'✓  账实相符   ·   剩余 0 件',19,green,700,'middle')+lift(place('bear',415,275,1.29));
+return '<svg viewBox="0 0 600 530" aria-hidden="true">'+defs+a+'</svg>'}
+let pos=0,active=-1,running=false,last=0,request;
+const fmt=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
+const metric=(l,n,u)=>'<div class="metric"><small>'+l+'</small><strong>'+n+'</strong><sub>'+u+'</sub></div>';
+function render(){
+ const i=Math.min(5,Math.floor(pos/15));$('timeline').value=pos;$('clock').textContent=fmt(pos)+' / 1:30';
+ if(i===active)return;active=i;
+ const [name,a,b,d,l,n,u,l2,n2,u2,v]=story[i];
+ $('frame').innerHTML='<div class="copy"><div class="tag"><span>0'+(i+1)+' / 06</span>'+name+'</div><h1>'+a+'<br><em>'+b+'</em></h1><p class="desc">'+d+'</p><div class="metrics">'+metric(l,n,u)+metric(l2,n2,u2)+'</div></div><div class="art">'+art(i)+'</div><div class="foot"><b>小熊挂件 · 批次 A-01</b><span>业务示意　/　虚构数据</span></div>';
+ $('frame').classList.remove('fresh');void $('frame').offsetWidth;$('frame').classList.add('fresh');
+ $('voice').textContent=v;
+ [...$('chapters').children].forEach((el,j)=>el.setAttribute('aria-current',i===j?'true':'false'));
+ $('prev').disabled=i===0;$('next').disabled=i===5;
+}
+function label(){
+ $('play').innerHTML='<svg viewBox="0 0 24 24" fill="currentColor"><path d="'+(running?'M5 4h5v16H5zM14 4h5v16h-5z':'M6 3v18l15-9z')+'"/></svg>'+(running?'暂停':pos>=90?'重播':'播放');
+}
+function tick(t){
+ if(!running)return;
+ pos=Math.min(90,pos+Math.max(0,t-last)/1000);last=t;render();
+ if(pos>=90){pause();return}request=requestAnimationFrame(tick)
+}
+function pause(){running=false;cancelAnimationFrame(request);label()}
+function toggle(){if(running)return pause();if(pos>=90)pos=0;running=true;last=performance.now();render();label();request=requestAnimationFrame(tick)}
+function go(i){pos=Math.min(5,Math.max(0,i))*15;pause();render();history.replaceState(null,'','#scene-'+(active+1))}
+story.forEach((s,i)=>{const el=document.createElement('button');el.className='tab';el.innerHTML='<small>0'+(i+1)+'</small>'+s[0];el.onclick=()=>go(i);$('chapters').append(el)});
+$('next').onclick=()=>go(active+1);$('prev').onclick=()=>go(active-1);$('play').onclick=toggle;
+$('timeline').oninput=e=>{pos=Number(e.target.value);pause();render()};
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen().catch(()=>{});
+if(!document.fullscreenEnabled)$('full').hidden=true;
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.altKey||e.metaKey||e.ctrlKey)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(active+(e.key==='ArrowRight'?1:-1))}else if(e.code==='Space'&&(e.target.tagName!=='BUTTON'||document.fullscreenElement)){e.preventDefault();toggle()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)pause()});
+function loadHash(){const m=location.hash.match(/^#scene-([1-6])$/);pos=m?(Number(m[1])-1)*15:0;pause();render()}
+window.addEventListener('hashchange',loadHash);loadHash();
+if(location.search==='?play=1')toggle();
+</script>
+</html>
